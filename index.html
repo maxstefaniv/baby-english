@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 English Phrases for Your Baby</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fdf6ee;
+    --bg2: #f0e6d6;
+    --text: #3a2e28;
+    --muted: #7a6b5d;
+    --light: #a0917f;
+    --accent: #c4a882;
+    --border: #d6c8b8;
+    --card: rgba(255,255,255,0.5);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+  }
+
+  body {
+    font-family: var(--serif);
+    color: var(--text);
+    background: linear-gradient(170deg, var(--bg) 0%, var(--bg2) 40%, #e8ddd0 100%);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 44px 20px 26px;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-label {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--light);
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 15px;
+    color: var(--muted);
+    font-style: italic;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    margin: 0 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    padding: 12px 24px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    color: var(--light);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    color: var(--text);
+    font-weight: 600;
+    border-bottom-color: var(--text);
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px 20px 48px;
+  }
+
+  /* ── Research ── */
+  .research-intro {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #5a4d42;
+    margin-bottom: 26px;
+  }
+  .research-card {
+    margin-bottom: 16px;
+    padding: 18px 20px;
+    background: var(--card);
+    border-radius: 8px;
+    border-left: 3px solid var(--accent);
+  }
+  .research-card h3 {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .research-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #5a4d42;
+    font-family: var(--sans);
+  }
+  .sources {
+    margin-top: 28px;
+    padding: 16px 18px;
+    background: rgba(255,255,255,0.35);
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-style: italic;
+    font-family: var(--sans);
+  }
+
+  /* ── Category pills ── */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 4px 0 22px;
+  }
+  .pill {
+    padding: 7px 14px;
+    border-radius: 20px;
+    border: 1px solid #c4b8a8;
+    background: var(--card);
+    color: #5a4d42;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: var(--sans);
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .pill.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* ── Phrases ── */
+  .phrases-count {
+    text-align: center;
+    font-size: 12px;
+    color: var(--light);
+    font-family: var(--sans);
+    margin-bottom: 14px;
+  }
+  .phrase-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 6px;
+  }
+  .phrase-row:nth-child(odd) { background: rgba(255,255,255,0.4); }
+  .phrase-num {
+    font-size: 11px;
+    color: #b0a090;
+    font-family: monospace;
+    min-width: 26px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .phrase-text { font-size: 17px; line-height: 1.5; }
+
+  .tip-box {
+    margin-top: 28px;
+    padding: 16px 18px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+    border-left: 3px solid var(--accent);
+    font-family: var(--sans);
+  }
+
+  .hidden { display: none; }
+
+  @media (max-width: 480px) {
+    .header h1 { font-size: 24px; }
+    .phrase-text { font-size: 15px; }
+    .pill { font-size: 12px; padding: 6px 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">A Parent's Guide</div>
+  <h1>100 English Phrases for Your Baby</h1>
+  <p>Research-backed language learning through daily routines</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('research')">What Research Says</button>
+  <button class="tab-btn" onclick="showTab('phrases')">The 100 Phrases</button>
+</div>
+
+<!-- ── RESEARCH TAB ── -->
+<div class="container" id="research-tab">
+  <p class="research-intro">Decades of research confirm that babies can learn two languages from birth without any delay or confusion. Here are the key takeaways to guide your approach:</p>
+
+  <div class="research-card">
+    <h3>Start early — babies are ready</h3>
+    <p>Babies can distinguish between languages from just a few months old by watching lip movements. Their brains are wired to absorb multiple languages simultaneously.</p>
+  </div>
+  <div class="research-card">
+    <h3>Use 'parentese' — not baby talk</h3>
+    <p>Speak with higher pitch, slower pace, and exaggerated vowels. Research shows this infant-directed speech helps babies focus and accelerates language learning.</p>
+  </div>
+  <div class="research-card">
+    <h3>Live interaction beats screens</h3>
+    <p>Studies show that real conversation with a caregiver is far more effective than TV or recordings. Talk directly to your baby — they learn from you, not devices.</p>
+  </div>
+  <div class="research-card">
+    <h3>Your native language stays safe</h3>
+    <p>Adding English will not harm your child's first language. Bilingual and monolingual children hit the same milestones at the same pace.</p>
+  </div>
+  <div class="research-card">
+    <h3>Consistency matters more than perfection</h3>
+    <p>You don't need to be a native speaker. Use English regularly in routines — bath time, meals, play — so your baby hears it in meaningful, repeated contexts.</p>
+  </div>
+  <div class="research-card">
+    <h3>Mixing languages is normal</h3>
+    <p>Code-switching is a sign of cognitive flexibility, not confusion. Bilingual children naturally blend languages and it shows they understand both systems.</p>
+  </div>
+
+  <div class="sources">Sources: PMC studies on bilingual infancy (Byers-Heinlein, 2013; Place &amp; Hoff, 2011), University of Washington I-LABS research (Ferjan Ramirez et al., 2017), HeadStart.gov, and the PEaCH EU guide for bilingual parents.</div>
+</div>
+
+<!-- ── PHRASES TAB ── -->
+<div class="container hidden" id="phrases-tab">
+  <div class="pills" id="pills"></div>
+  <div class="phrases-count" id="phrases-count"></div>
+  <div id="phrases-list"></div>
+  <div class="tip-box"><strong>Tip:</strong> Pick one category per week. Use those 10 phrases repeatedly during that routine until they feel natural, then add the next category.</div>
+</div>
+
+<script>
+const categories = [
+  { name:"Morning Routine", icon:"☀️", phrases:["Good morning, sweetheart!","Did you sleep well?","Time to wake up!","Let's open the curtains.","The sun is shining!","Let me change your diaper.","Let's get you dressed.","Which shirt do you want?","Arms up!","You look so cute today!"] },
+  { name:"Feeding Time", icon:"🍼", phrases:["Are you hungry?","It's time to eat.","Open your mouth, please.","Here comes the spoon!","Do you want more?","Is it yummy?","Drink your milk.","All done? Good job!","Let me wipe your face.","You ate so well!"] },
+  { name:"Bath Time", icon:"🛁", phrases:["Let's take a bath!","The water is warm.","Let me wash your hair.","Splash, splash!","Where are your toes?","Let me wash your hands.","You smell so clean!","Time to dry off.","Let's put on your pajamas.","You're all clean now!"] },
+  { name:"Playtime", icon:"🧸", phrases:["Do you want to play?","Where is the ball?","Can you catch it?","Let's build a tower!","Oh no, it fell down!","Let's try again.","What color is this?","Can you find the red one?","Let's read a book together.","That's so funny!"] },
+  { name:"Feelings & Comfort", icon:"💛", phrases:["I love you so much.","Come here, let me hold you.","It's okay, don't cry.","You're safe with me.","Does it hurt? Let me see.","I'm right here.","You make me so happy.","What a brave girl!","Give me a hug!","Everything is alright."] },
+  { name:"Going Outside", icon:"🌳", phrases:["Let's go outside!","Put on your shoes.","Hold my hand, please.","Look at the birds!","Can you see the flowers?","The sky is so blue today.","Be careful!","Let's walk together.","Do you hear that sound?","Time to go home now."] },
+  { name:"Bedtime", icon:"🌙", phrases:["It's bedtime, darling.","Let's brush your teeth.","Pick a story to read.","Lie down, please.","I'll sing you a song.","Close your eyes.","Sweet dreams, my love.","The stars are out tonight.","Tomorrow is a new day.","Good night, sleep tight!"] },
+  { name:"Praise & Encouragement", icon:"⭐", phrases:["Good job!","I'm so proud of you!","You did it all by yourself!","Well done!","That was amazing!","You're so clever!","Keep trying, you can do it!","What a good girl!","You're getting so big!","I knew you could do it!"] },
+  { name:"Body & Actions", icon:"🖐️", phrases:["Clap your hands!","Stamp your feet!","Touch your nose.","Where are your ears?","Wave bye-bye!","Can you jump?","Let's dance together!","Give me a high five!","Turn around!","Sit down, please."] },
+  { name:"Everyday Words", icon:"💬", phrases:["Yes, please.","No, thank you.","Say please.","Can you say 'mama'?","What is that?","Look at this!","Wait a moment, please.","It's your turn.","Let's share.","Be gentle, please."] },
+];
+
+let active = 0;
+
+function showTab(tab) {
+  document.getElementById('research-tab').classList.toggle('hidden', tab !== 'research');
+  document.getElementById('phrases-tab').classList.toggle('hidden', tab !== 'phrases');
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (tab === 'research' ? i === 0 : i === 1)));
+}
+
+function selectCategory(idx) {
+  active = idx;
+  document.querySelectorAll('.pill').forEach((p, i) => p.classList.toggle('active', i === idx));
+  const cat = categories[idx];
+  document.getElementById('phrases-count').textContent = cat.phrases.length + ' phrases';
+  const list = document.getElementById('phrases-list');
+  list.innerHTML = cat.phrases.map((ph, i) => `
+    <div class="phrase-row">
+      <span class="phrase-num">${String(idx * 10 + i + 1).padStart(3, '0')}</span>
+      <span class="phrase-text">${ph}</span>
+    </div>
+  `).join('');
+}
+
+// Build pills
+const pillsEl = document.getElementById('pills');
+categories.forEach((c, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'pill' + (i === 0 ? ' active' : '');
+  btn.textContent = c.icon + ' ' + c.name;
+  btn.onclick = () => selectCategory(i);
+  pillsEl.appendChild(btn);
+});
+
+selectCategory(0);
+</script>
+</body>
+</html>
